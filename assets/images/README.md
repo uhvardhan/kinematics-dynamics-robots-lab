@@ -8,5 +8,5 @@ The emblem's natural aspect ratio is 120:81 — size it by width and leave `heig
 Instructor photos go here too — set `instructors[].photo` in `_data/course.yml` to
 `/assets/images/your-photo.jpg`. A square crop works best; it is shown as a circle.
 
-`avatar-cnr.svg` is an initials badge that stands in for Challabotla Naveen Reddy's photo
-until there is one. Point his `photo` in `_data/course.yml` at the real picture to replace it.
+`avatar-cnr.svg` is an initials badge, no longer used now that
+`challabotla-naveen-reddy.jpg` is in place. It can be deleted.
