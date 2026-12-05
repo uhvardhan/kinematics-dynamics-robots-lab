@@ -10,3 +10,6 @@ Instructor photos go here too — set `instructors[].photo` in `_data/course.yml
 
 `avatar-cnr.svg` is an initials badge, no longer used now that
 `challabotla-naveen-reddy.jpg` is in place. It can be deleted.
+
+`avatar-sbm.svg` is an initials badge, no longer used now that
+`soppari-bhanu-murthy.jpg` is in place. It can be deleted.

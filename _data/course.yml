@@ -57,5 +57,10 @@ instructors:
     url: "https://www.vnrvjiet.ac.in/departments/cse-aiml/faculty/dr-challabotla-naveen-reddy"
     email: ""
     photo: "/assets/images/challabotla-naveen-reddy.jpg"
+  - name: "Soppari Bhanu Murthy"
+    role: ""
+    url: "https://www.vnrvjiet.ac.in/departments/mech/faculty/dr-s-bhanu-murthy"
+    email: ""
+    photo: "/assets/images/soppari-bhanu-murthy.jpg"
 
 teaching_assistants: []
