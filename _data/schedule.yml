@@ -34,8 +34,12 @@
 
 - week: 1
   dates: ["Dec 7, 2026", "Dec 9, 2026"]
-  experiment: ""
-  files: []
+  experiment: "Introduction"
+  files:
+    - name: "Introduction"
+      url: "/assets/files/Introduction.pdf"
+    - name: "Experiment 0"
+      url: "https://drive.google.com/file/d/1IF-352xrfeVZK-8UyUT9zqHiz4b4wy3v/view?usp=sharing"
   resources: []
 
 - week: 2

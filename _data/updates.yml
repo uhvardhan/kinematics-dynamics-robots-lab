@@ -1,5 +1,10 @@
 # Newest first. `date` is free text — it is printed exactly as written.
 
+- date: "December 7"
+  body: >-
+    The Introduction slides and Experiment 0 (a Google Colab notebook) are on
+    the [Schedule](/schedule/) page, under Week 1.
+
 - date: "November 27"
   body: >-
     Welcome to Kinematics and Dynamics of Robots Laboratory (25PC2RA204). The
