@@ -46,6 +46,8 @@
   dates: ["Dec 14, 2026", "Dec 16, 2026"]
   experiment: "Experiment 1: Frames and Rotations"
   files:
+    - name: "Theory"
+      url: "/theory/exp01/"
     - name: "Experiment 1"
       url: "https://colab.research.google.com/drive/1Zg-fX82mfbeZMejLvJTWqjkFFHw8dyOI"
   resources: []

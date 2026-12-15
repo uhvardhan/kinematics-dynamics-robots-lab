@@ -1,0 +1,123 @@
+---
+layout: notes
+title: "Theory for Experiment 1: Frames and Rotations"
+date_text: "Batch A: Monday, December 14, 2026 · Batch B: Wednesday, December 16, 2026"
+permalink: /theory/exp01/
+mathjax: true
+---
+{% raw %}
+<nav class="nb-toc" aria-label="Contents"><p class="nb-toc__title">Contents</p><ul><li><a href="#how-to-use-this-handout">How to use this handout</a></li><li><a href="#1-frames-on-our-mycobot-280-review">1 Frames on our myCobot 280 (review)</a></li><li><a href="#2-the-rotation-matrix-and-its-two-tests-review">2 The rotation matrix and its two tests (review)</a></li><li><a href="#3-a-frame-from-two-axes-review">3 A frame from two axes (review)</a></li><li><a href="#4-three-meanings-of-a-rotation-matrix-review">4 Three meanings of a rotation matrix (review)</a></li><li><a href="#5-one-frame-relative-to-another-new-lecture-4">5 One frame relative to another (new, Lecture 4)</a></li><li><a href="#6-rotations-about-and-new-lecture-6">6 Rotations about \(x\), \(y\), and \(z\) (new, Lecture 6)</a></li><li><a href="#7-reference-frame-and-current-frame-new-lecture-7">7 Reference frame and current frame (new, Lecture 7)</a></li><li><a href="#8-reading-an-angle-back-with-atan2-new-lectures-10-and-11">8 Reading an angle back with atan2 (new, Lectures 10 and 11)</a></li><li><a href="#9-a-rotation-about-any-axis-optional">9 A rotation about any axis (optional)</a></li><li><a href="#common-errors">Common errors</a></li></ul></nav>
+<h2 id="how-to-use-this-handout">How to use this handout</h2>
+<p>This handout gives the theory for each part of the Experiment 1 notebook, in the order of the notebook. Each section gives an idea, its formula, and one worked example on our myCobot 280. The last line of each section names the parts of the notebook that use the idea. The worked examples use numbers that differ from the numbers in the tasks and the exercises. So you still do each task and exercise yourself.</p>
+<p>Sections 1 to 4 review Lectures 1 to 3 of the theory course, 25PC1RA204. Sections 5 to 8 are new. The theory course teaches them later: Lecture 4 on December 15, Lecture 6 on December 22, Lecture 7 on December 29, and Lectures 10 and 11 after that. Section 9 is only for Optional B. The notebook uses the word “turn” for a rotation.</p>
+<h2 id="1-frames-on-our-mycobot-280-review"><span class="nb-secnum">1</span> Frames on our myCobot 280 (review)</h2>
+<div class="nb-row"><div class="nb-col" style="flex: 0.68 1 0"><p>A frame is an origin and three unit vectors at right angles. A unit vector is a vector of length 1. The unit vectors along the axes of frame \(\{i\}\) are \(\hat{\imath}_{i}\), \(\hat{\jmath}_{i}\), and \(\hat{k}_{i}\). They follow the right-hand rule:</p>
+<div class="nb-math">\[\hat{k}_{i} = \hat{\imath}_{i} \times \hat{\jmath}_{i}, \qquad \hat{\imath}_{i} = \hat{\jmath}_{i} \times \hat{k}_{i}, \qquad \hat{\jmath}_{i} = \hat{k}_{i} \times \hat{\imath}_{i}.\]</div>
+<p>Experiment 1 uses these frames (Figure 1):</p>
+<ul>
+<li>Frame \(\{0\}\) is a paper frame that you tape on the table. The unit vector \(\hat{k}_{0}\) points up. The unit vector \(\hat{\imath}_{0}\) points in the direction that the flange faces in the zero pose, where each joint angle is 0. Then \(\hat{\jmath}_{0} = \hat{k}_{0} \times \hat{\imath}_{0}\).</li>
+<li>Frame \(\{1\}\) is the tool frame on the flange. Robot books call its unit vectors \(\mathbf{n}\), \(\mathbf{o}\), and \(\mathbf{a}\). The approach vector \(\mathbf{a} = \hat{k}_{1}\) points out of the flange, along the J6 axis. The fingers of a gripper open along the orientation vector \(\mathbf{o} = \hat{\jmath}_{1}\). The normal vector is \(\mathbf{n} = \hat{\imath}_{1} = \mathbf{o} \times \mathbf{a}\).</li>
+<li>Frame \(\{2\}\) is on a block, frame \(\{L\}\) is on link 1, and frame \(\{G\}\) is on the gripper.</li>
+</ul></div><div class="nb-col" style="flex: 0.28 1 0"><figure class="nb-float"><img class="nb-fig" src="img-1.png" alt="Frames {0} and {1} in the zero pose." width="166" height="317"><figcaption class="nb-cap"><span class="nb-cap__num">Figure 1.</span> Frames \(\{0\}\) and \(\{1\}\) in the zero pose.</figcaption></figure></div></div>
+<h4 id="worked-example-frame-in-the-zero-pose">Worked example: frame \(\{1\}\) in the zero pose</h4>
+<p>In the zero pose, the flange faces \(\hat{\imath}_{0}\), so \(\mathbf{a} = \hat{\imath}_{0}\). We choose \(\mathbf{o}\) so that it points up, so \(\mathbf{o} = \hat{k}_{0}\). Then \(\mathbf{n} = \mathbf{o} \times \mathbf{a} = \hat{k}_{0} \times \hat{\imath}_{0} = \hat{\jmath}_{0}\). In the coordinates of frame \(\{0\}\), \(\mathbf{n} = (0, 1, 0)\), \(\mathbf{o} = (0, 0, 1)\), and \(\mathbf{a} = (1, 0, 0)\).</p>
+<p><em>Used in the notebook:</em> Frames on our myCobot 280, and Task 1.</p>
+<h2 id="2-the-rotation-matrix-and-its-two-tests-review"><span class="nb-secnum">2</span> The rotation matrix and its two tests (review)</h2>
+<p>The orientation of frame \(\{1\}\) relative to frame \(\{0\}\) is a \(3 \times 3\) matrix, the rotation matrix \({}^{0}R_{1}\). Its columns are \(\mathbf{n}\), \(\mathbf{o}\), and \(\mathbf{a}\), written in frame \(\{0\}\):</p>
+<div class="nb-math">\[{}^{0}R_{1} = \begin{bmatrix} \mathbf{n} &amp; \mathbf{o} &amp; \mathbf{a} \end{bmatrix}
+= \begin{bmatrix}
+\hat{\imath}_{0}\cdot\mathbf{n} &amp; \hat{\imath}_{0}\cdot\mathbf{o} &amp; \hat{\imath}_{0}\cdot\mathbf{a} \\
+\hat{\jmath}_{0}\cdot\mathbf{n} &amp; \hat{\jmath}_{0}\cdot\mathbf{o} &amp; \hat{\jmath}_{0}\cdot\mathbf{a} \\
+\hat{k}_{0}\cdot\mathbf{n} &amp; \hat{k}_{0}\cdot\mathbf{o} &amp; \hat{k}_{0}\cdot\mathbf{a}
+\end{bmatrix}.\]</div>
+<p>The dot product of two unit vectors is the cosine of the angle between them. So the angle between the unit vectors \(\mathbf{u}\) and \(\mathbf{v}\) is \(\theta = \arccos(\mathbf{u}\cdot\mathbf{v})\).</p>
+<p>A rotation matrix \(R\) passes two tests. The first test is \(R^{T}R = I\). Entry \((i, j)\) of \(R^{T}R\) is the dot product of columns \(i\) and \(j\). So this test makes sure that the columns are unit vectors at right angles. The second test is \(\det R = +1\). It makes sure that the axes follow the right-hand rule.</p>
+<h4 id="worked-example-two-tests-and-one-angle">Worked example: two tests and one angle</h4>
+<p>In the zero pose, \({}^{0}R_{1} = R_{\mathrm{zero}} = \left[\begin{smallmatrix} 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{smallmatrix}\right]\). Its columns are unit vectors at right angles, so \(R^{T}R = I\). Its determinant is \(+1\), so it passes both tests.</p>
+<p>Now swap the columns \(\mathbf{n}\) and \(\mathbf{o}\). The new axes are left-handed. The new matrix still passes the first test, but its determinant is \(-1\). Only the second test finds this error.</p>
+<p>Next, suppose that a gripper has \(\mathbf{a} = (0.6, 0, -0.8)\). The angle between \(\mathbf{a}\) and \(\hat{k}_{0}\) is \(\arccos(\mathbf{a}\cdot\hat{k}_{0}) = \arccos(-0.8) = 143.13^\circ\). Straight down is \(180^\circ\) from \(\hat{k}_{0}\). So \(\mathbf{a}\) tilts \(180^\circ - 143.13^\circ = 36.87^\circ\) away from straight down.</p>
+<p><em>Used in the notebook:</em> Task 1 and Exercise 1.</p>
+<h2 id="3-a-frame-from-two-axes-review"><span class="nb-secnum">3</span> A frame from two axes (review)</h2>
+<p>If you know \(\mathbf{o}\) and \(\mathbf{a}\), the right-hand rule gives the third axis: \(\mathbf{n} = \mathbf{o} \times \mathbf{a}\). If \(\mathbf{o}\) and \(\mathbf{a}\) are unit vectors at right angles, with \(\mathbf{o}\cdot\mathbf{a} = 0\), their cross product is also a unit vector. The order of the cross product matters. The product \(\mathbf{a} \times \mathbf{o}\) is \(-\mathbf{n}\), and the frame with \(-\mathbf{n}\) fails the test \(\det R = +1\).</p>
+<h4 id="worked-example-a-gripper-that-points-down">Worked example: a gripper that points down</h4>
+<p>The gripper points down, so \(\mathbf{a} = -\hat{k}_{0} = (0, 0, -1)\). The fingers open along \(\hat{\imath}_{0}\), so \(\mathbf{o} = (1, 0, 0)\). Then \(\mathbf{n} = \mathbf{o} \times \mathbf{a} = (1, 0, 0) \times (0, 0, -1) = (0, 1, 0) = \hat{\jmath}_{0}\), and \({}^{0}R_{G} = \left[\begin{smallmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{smallmatrix}\right]\). This matrix passes both tests.</p>
+<p><em>Used in the notebook:</em> Task 2 and Task 7.</p>
+<h2 id="4-three-meanings-of-a-rotation-matrix-review"><span class="nb-secnum">4</span> Three meanings of a rotation matrix (review)</h2>
+<p>A rotation matrix has three meanings:</p>
+<ol class="nb-list">
+<li data-label="1.">Orientation. The columns of \({}^{0}R_{1}\) are the axes of frame \(\{1\}\), written in frame \(\{0\}\).</li>
+<li data-label="2.">Coordinate change. A point has the coordinates \({}^{1}\mathbf{p}\) in frame \(\{1\}\) and \({}^{0}\mathbf{p}\) in frame \(\{0\}\). Then \({}^{0}\mathbf{p} = {}^{0}R_{1}\,{}^{1}\mathbf{p}\). The inverse of a rotation matrix is its transpose, so \({}^{1}\mathbf{p} = ({}^{0}R_{1})^{T}\,{}^{0}\mathbf{p}\).</li>
+<li data-label="3.">Operator. The matrix \(R\) moves a vector \(\mathbf{v}\) to a new vector \(\mathbf{v}' = R\,\mathbf{v}\). Both vectors are in the same frame.</li>
+</ol>
+<h4 id="worked-example-link-1-rotates-by">Worked example: link 1 rotates by \(90^\circ\)</h4>
+<p>Frame \(\{L\}\) moves with link 1. In the zero pose, its axes are the same as the axes of frame \(\{0\}\). J1 rotates link 1 by \(90^\circ\) about \(\hat{k}_{0}\), so \({}^{0}R_{L} = \mathrm{Rot}(z, 90^\circ) = \left[\begin{smallmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{smallmatrix}\right]\).</p>
+<p>First, use \({}^{0}R_{L}\) for a coordinate change. An arrow on the table does not move. In frame \(\{0\}\), it is \({}^{0}\mathbf{v} = (10, 0, 0)\) mm. In frame \(\{L\}\), it is \({}^{L}\mathbf{v} = ({}^{0}R_{L})^{T}\,{}^{0}\mathbf{v} = (0, -10, 0)\) mm. The numbers change because the frame moves, not the arrow.</p>
+<p>Next, use \({}^{0}R_{L}\) as an operator. An arrow on link 1 moves with the link. Before the rotation, it is \(\mathbf{v} = (10, 0, 0)\) mm in frame \(\{0\}\). After the rotation, it is \(\mathbf{v}' = {}^{0}R_{L}\,\mathbf{v} = (0, 10, 0)\) mm, along \(\hat{\jmath}_{0}\).</p>
+<p><em>Used in the notebook:</em> Two more meanings of a rotation matrix.</p>
+<h2 id="5-one-frame-relative-to-another-new-lecture-4"><span class="nb-secnum">5</span> One frame relative to another (new, Lecture 4)</h2>
+<p>You often know two frames relative to frame \(\{0\}\), for example the tool frame \(\{1\}\) and the block frame \(\{2\}\). To grasp the block, the robot needs frame \(\{2\}\) relative to frame \(\{1\}\):</p>
+<div class="nb-math">\[{}^{1}R_{2} = {}^{1}R_{0}\;{}^{0}R_{2} = \left({}^{0}R_{1}\right)^{T}\,{}^{0}R_{2}.\]</div>
+<p>Read the product from right to left. The matrix \({}^{0}R_{2}\) changes coordinates from frame \(\{2\}\) to frame \(\{0\}\). Then \({}^{1}R_{0} = ({}^{0}R_{1})^{T}\) changes them from frame \(\{0\}\) to frame \(\{1\}\). In a correct product, the two inner indices are the same, and they cancel.</p>
+<h4 id="worked-example-a-block-rotated-by">Worked example: a block rotated by \(90^\circ\)</h4>
+<p>The tool is in the zero pose, so \({}^{0}R_{1} = R_{\mathrm{zero}}\) from Section 2. You rotate the block by \(90^\circ\) about \(\hat{k}_{0}\), so \({}^{0}R_{2} = \mathrm{Rot}(z, 90^\circ)\). Then</p>
+<div class="nb-math">\[{}^{1}R_{2} = \begin{bmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 1 &amp; 0 &amp; 0 \end{bmatrix}
+\begin{bmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}
+= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 0 \end{bmatrix}.\]</div>
+<p>The columns give the axes of the block in frame \(\{1\}\). The axis \(\hat{\imath}_{2}\) is along \(\mathbf{n}\), \(\hat{\jmath}_{2}\) is along \(-\mathbf{a}\), and \(\hat{k}_{2}\) is along \(\mathbf{o}\).</p>
+<p><em>Used in the notebook:</em> Task 3.</p>
+<h2 id="6-rotations-about-and-new-lecture-6"><span class="nb-secnum">6</span> Rotations about \(x\), \(y\), and \(z\) (new, Lecture 6)</h2>
+<p>A rotation by the angle \(\theta\) about the \(x\)-, \(y\)-, or \(z\)-axis has one of these matrices, with \(c = \cos\theta\) and \(s = \sin\theta\):</p>
+<div class="nb-math">\[\mathrm{Rot}(x, \theta) = \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; c &amp; -s \\ 0 &amp; s &amp; c \end{bmatrix}, \qquad
+\mathrm{Rot}(y, \theta) = \begin{bmatrix} c &amp; 0 &amp; s \\ 0 &amp; 1 &amp; 0 \\ -s &amp; 0 &amp; c \end{bmatrix}, \qquad
+\mathrm{Rot}(z, \theta) = \begin{bmatrix} c &amp; -s &amp; 0 \\ s &amp; c &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</div>
+<p>A positive angle follows the right-hand rule. Point the thumb of your right hand along the axis. Then your fingers curl in the positive direction.</p>
+<p>Each column shows where one unit vector goes. For example, a rotation about \(y\) moves \(\hat{k}\) to \((s, 0, c)\) and \(\hat{\imath}\) to \((c, 0, -s)\). So \(\mathrm{Rot}(y, \theta)\) has \(-s\) at the bottom left, not at the top right.</p>
+<h4 id="worked-example-a-rotation-about">Worked example: a rotation about \(x\)</h4>
+<p>\(\mathrm{Rot}(x, 30^\circ)\) moves the point \((0, 2, 1)\) to \((0,\; 2c - s,\; 2s + c) = (0, 1.232, 1.866)\). Example E3.1 of Lecture 3 does the same calculation about \(z\): \(\mathrm{Rot}(z, 30^\circ)\) moves \((2, 1, 0)\) to \((1.232, 1.866, 0)\). To test the signs of a matrix, use an angle of \(90^\circ\). For example, \(\mathrm{Rot}(y, 90^\circ)\) must move \(\hat{k}\) to \(\hat{\imath}\).</p>
+<p><em>Used in the notebook:</em> Task 4.</p>
+<h2 id="7-reference-frame-and-current-frame-new-lecture-7"><span class="nb-secnum">7</span> Reference frame and current frame (new, Lecture 7)</h2>
+<p>A frame can rotate about an axis of the fixed reference frame \(\{0\}\) or about an axis of its own current frame \(\{1\}\). The two cases multiply in a different order. For an axis of frame \(\{0\}\), premultiply. For an axis of frame \(\{1\}\), postmultiply:</p>
+<div class="nb-math">\[\text{axis of } \{0\}: \quad {}^{0}R_{1}' = \mathrm{Rot}\;{}^{0}R_{1},
+\qquad\qquad
+\text{axis of } \{1\}: \quad {}^{0}R_{1}' = {}^{0}R_{1}\;\mathrm{Rot}.\]</div>
+<p>In the first case, \(\mathrm{Rot}\) acts as an operator on each column of \({}^{0}R_{1}\). In the second case, \(\mathrm{Rot}\) gives the new frame relative to the old frame \(\{1\}\). The product of Section 5 then gives the new frame relative to frame \(\{0\}\).</p>
+<p>On our arm, the J1 axis stays along \(\hat{k}_{0}\) in every pose. So J1 rotates the flange about an axis of frame \(\{0\}\). The J6 axis is along \(\mathbf{a}\), which moves with the flange. So J6 rotates the flange about an axis of frame \(\{1\}\). Because \(\mathbf{a} = \hat{k}_{1}\), a rotation about \(\mathbf{a}\) is \(\mathrm{Rot}(z, \theta)\) about the current frame.</p>
+<h4 id="worked-example-two-rotations-of-from-the-zero-pose">Worked example: two rotations of \(90^\circ\) from the zero pose</h4>
+<p>Start from \(R_{\mathrm{zero}}\) of Section 2, and use the same matrix \(\mathrm{Rot}(z, 90^\circ)\) in two ways. About \(\hat{k}_{0}\), the J1 axis, it premultiplies. About \(\mathbf{a}\), the J6 axis, it postmultiplies:</p>
+<div class="nb-math">\[\mathrm{Rot}(z, 90^\circ)\,R_{\mathrm{zero}} = \begin{bmatrix} -1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{bmatrix},
+\qquad\qquad
+R_{\mathrm{zero}}\,\mathrm{Rot}(z, 90^\circ) = \begin{bmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{bmatrix}.\]</div>
+<p>After the rotation about \(\hat{k}_{0}\), \(\mathbf{n} = -\hat{\imath}_{0}\), \(\mathbf{o} = \hat{k}_{0}\), and \(\mathbf{a} = \hat{\jmath}_{0}\). The flange faces \(\hat{\jmath}_{0}\), and \(\mathbf{o}\) still points up. After the rotation about \(\mathbf{a}\), \(\mathbf{n} = \hat{k}_{0}\), \(\mathbf{o} = -\hat{\jmath}_{0}\), and \(\mathbf{a} = \hat{\imath}_{0}\). The vector \(\mathbf{a}\) does not change, and \(\mathbf{n}\) and \(\mathbf{o}\) rotate about it. So the same matrix gives two different poses. Only the side of the product changes.</p>
+<p><em>Used in the notebook:</em> Robot demo: J1 and J6, Task 5, Exercise 2, and Optional A.</p>
+<h2 id="8-reading-an-angle-back-with-atan2-new-lectures-10-and-11"><span class="nb-secnum">8</span> Reading an angle back with atan2 (new, Lectures 10 and 11)</h2>
+<p>For \(R = \mathrm{Rot}(z, \theta)\), the first column is \((\cos\theta, \sin\theta, 0)\). So \(\theta = \operatorname{atan2}(r_{21}, r_{11})\). The function \(\operatorname{atan2}(y, x)\) gives the angle of the point \((x, y)\) from \(-180^\circ\) to \(180^\circ\), in the correct quadrant. In NumPy, it is <code>np.arctan2(y, x)</code>. Only a rotation about \(z\) has \((0, 0, 1)\) as its last row and as its last column. The functions \(\arccos\) and \(\arctan\) do not work for every angle.</p>
+<h4 id="worked-example-a-rotation-of-about">Worked example: a rotation of \(-150^\circ\) about \(\hat{k}_{0}\)</h4>
+<p>This angle is in the range of J1, which is \(\pm 165^\circ\). For this rotation, \(r_{11} = \cos(-150^\circ) = -0.866\) and \(r_{21} = \sin(-150^\circ) = -0.5\):</p>
+<ul>
+<li>\(\arccos(-0.866) = 150^\circ\). The sign is wrong, because \(\arccos\) gives only \(0^\circ\) to \(180^\circ\).</li>
+<li>\(\arctan\bigl(-0.5 / (-0.866)\bigr) = \arctan(0.577) = 30^\circ\). The angle is wrong by \(180^\circ\), because \(\arctan\) gives only \(-90^\circ\) to \(90^\circ\).</li>
+<li>\(\operatorname{atan2}(-0.5, -0.866) = -150^\circ\). This angle is correct.</li>
+</ul>
+<p><em>Used in the notebook:</em> Task 6.</p>
+<h2 id="9-a-rotation-about-any-axis-optional"><span class="nb-secnum">9</span> A rotation about any axis (optional)</h2>
+<p>Rodrigues' formula gives the rotation by \(\theta\) about any unit axis \(\mathbf{k} = (k_x, k_y, k_z)\):</p>
+<div class="nb-math">\[R = I + \sin\theta\,K + (1 - \cos\theta)\,K^{2},
+\qquad
+K = \begin{bmatrix} 0 &amp; -k_z &amp; k_y \\ k_z &amp; 0 &amp; -k_x \\ -k_y &amp; k_x &amp; 0 \end{bmatrix}.\]</div>
+<p>The matrix \(K\) gives the cross product with \(\mathbf{k}\): \(K\mathbf{v} = \mathbf{k} \times \mathbf{v}\) for each vector \(\mathbf{v}\).</p>
+<h4 id="worked-example-the-axis">Worked example: the \(z\)-axis</h4>
+<p>For the axis \(\mathbf{k} = (0, 0, 1)\), the formula uses these matrices:</p>
+<div class="nb-math">\[K = \begin{bmatrix} 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}, \qquad
+K^{2} = \begin{bmatrix} -1 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{bmatrix}, \qquad
+R = \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</div>
+<p>So the formula gives \(\mathrm{Rot}(z, \theta)\) of Section 6. The test in the notebook compares the formula with your function <code>rot</code> in the same way.</p>
+<p><em>Used in the notebook:</em> Optional B.</p>
+<h2 id="common-errors">Common errors</h2>
+<p>If a test in the notebook fails, look for these four errors:</p>
+<ol class="nb-list">
+<li data-label="1.">The sign in \(\mathrm{Rot}(y, \theta)\). The entry \(-\sin\theta\) is at the bottom left. Test your matrix: \(\mathrm{Rot}(y, 90^\circ)\) must move \(\hat{k}\) to \(\hat{\imath}\).</li>
+<li data-label="2.">Degrees and radians. The functions <code>np.cos</code> and <code>np.sin</code> take radians. Use <code>np.radians</code> before them, and use <code>np.degrees</code> for an angle that you print.</li>
+<li data-label="3.">Rows and columns. The axes \(\mathbf{n}\), \(\mathbf{o}\), and \(\mathbf{a}\) are the columns of \(R\). The call <code>np.array([n, o, a])</code> puts them in the rows, so use <code>np.column_stack</code>.</li>
+<li data-label="4.">The side of a product. The matrices \(\mathrm{Rot}\;{}^{0}R_{1}\) and \({}^{0}R_{1}\;\mathrm{Rot}\) are different. A rotation about an axis of frame \(\{0\}\) goes on the left. A rotation about an axis of frame \(\{1\}\) goes on the right.</li>
+</ol>
+{% endraw %}
