@@ -118,7 +118,7 @@
 
 - week: 14
   dates: ["Mar 8, 2027", "Mar 10, 2027"]
-  experiment: ""
+  experiment: "No lab on Mar 10 (Eid ul-Fitr)"
   files: []
   resources: []
 
@@ -130,7 +130,7 @@
 
 - week: 16
   dates: ["Mar 22, 2027", "Mar 24, 2027"]
-  experiment: ""
+  experiment: "No lab on Mar 22 (Holi)"
   files: []
   resources: []
 
