@@ -58,6 +58,8 @@
   files:
     - name: "Theory"
       url: "/theory/exp02/"
+    - name: "Experiment 2"
+      url: "https://colab.research.google.com/drive/1oBijkLrzhczS-u6kEtlsKqsdklQfn423"
   resources: []
 
 - week: 4
