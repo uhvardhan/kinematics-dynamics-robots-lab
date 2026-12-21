@@ -1,0 +1,103 @@
+---
+layout: notes
+title: "Theory for Experiment 2: Homogeneous Transformations"
+date_text: "Batch A: Monday, December 21, 2026 · Batch B: Wednesday, December 23, 2026"
+permalink: /theory/exp02/
+mathjax: true
+---
+{% raw %}
+<nav class="nb-toc" aria-label="Contents"><p class="nb-toc__title">Contents</p><ul><li><a href="#how-to-use-this-handout">How to use this handout</a></li><li><a href="#1-pose-and-the-htm-new-lecture-5">1 Pose and the HTM (new, Lecture 5)</a></li><li><a href="#2-points-and-directions-new-lecture-5">2 Points and directions (new, Lecture 5)</a></li><li><a href="#3-the-two-basic-moves-new-lectures-5-and-6">3 The two basic moves (new, Lectures 5 and 6)</a></li><li><a href="#4-the-final-pose-after-a-sequence-of-moves-new-lecture-7">4 The final pose after a sequence of moves (new, Lecture 7)</a></li><li><a href="#5-the-inverse-of-an-htm-new-lecture-9">5 The inverse of an HTM (new, Lecture 9)</a></li><li><a href="#6-a-chain-of-frames-new-lecture-8">6 A chain of frames (new, Lecture 8)</a></li><li><a href="#7-grasp-and-pre-grasp-poses-new">7 Grasp and pre-grasp poses (new)</a></li><li><a href="#8-j1-and-j6-on-our-arm-new-lecture-7">8 J1 and J6 on our arm (new, Lecture 7)</a></li><li><a href="#9-rounding-errors-optional">9 Rounding errors (optional)</a></li><li><a href="#common-errors">Common errors</a></li></ul></nav>
+<h2 id="how-to-use-this-handout">How to use this handout</h2>
+<p>This handout gives the theory for each part of the Experiment 2 notebook, in the order of the notebook. Each section gives an idea, its formula, and one worked example on our myCobot 280. The last line of each section names the parts of the notebook that use the idea. The worked examples use numbers that differ from the numbers in the tasks and the exercises. So you still do each task and exercise yourself.</p>
+<p>All the sections are new for the theory course, 25PC1RA204. The theory course teaches them in Lecture 5 on December 22, Lecture 6 on December 29, and Lectures 7 to 9 after that. The rotation matrices and the rule for the reference frame and the current frame come from Experiment 1. All lengths are in mm, and all angles are in degrees.</p>
+<h2 id="1-pose-and-the-htm-new-lecture-5"><span class="nb-secnum">1</span> Pose and the HTM (new, Lecture 5)</h2>
+<div class="nb-row"><div class="nb-col" style="flex: 0.66 1 0"><p>In Experiment 1, all frames had the same origin, so a rotation matrix was enough. Now the origins can be at different points. The position and the orientation of a frame together are its pose.</p>
+<p>In this experiment, frame \(\{0\}\) is the base frame of the arm. Its origin is at the foot of the J1 axis, as in the model file (URDF) of the arm. Its axes are the axes of Experiment 1: \(\hat{k}_{0}\) points up, and \(\hat{\imath}_{0}\) points in the direction that the flange faces in the zero pose. Frame \(\{1\}\) is the tool frame on the flange, with the axes \(\mathbf{n}\), \(\mathbf{o}\), and \(\mathbf{a}\) (Figure 1).</p>
+<p>A homogeneous transformation matrix (HTM) holds a pose in one \(4 \times 4\) matrix:</p>
+<div class="nb-math">\[{}^{0}T_{1} = \begin{bmatrix} {}^{0}R_{1} &amp; {}^{0}\mathbf{p}_{1} \\ 0\;\,0\;\,0 &amp; 1 \end{bmatrix}.\]</div>
+<p>The block \({}^{0}R_{1}\) is the rotation matrix of Experiment 1. The column \({}^{0}\mathbf{p}_{1}\) is the position of the origin of frame \(\{1\}\), written in frame \(\{0\}\). The last row is always \((0, 0, 0, 1)\).</p></div><div class="nb-col" style="flex: 0.30 1 0"><figure class="nb-float"><img class="nb-fig" src="img-1.png" alt="Frames {0} and {1} and the position {}^{0}\mathbf{p}_{1} in the zero pose." width="217" height="351"><figcaption class="nb-cap"><span class="nb-cap__num">Figure 1.</span> Frames \(\{0\}\) and \(\{1\}\) and the position \({}^{0}\mathbf{p}_{1}\) in the zero pose.</figcaption></figure></div></div>
+<h4 id="worked-example-the-tool-frame-in-the-zero-pose">Worked example: the tool frame in the zero pose</h4>
+<p>In the zero pose, the rotation block is \({}^{0}R_{1} = R_{\mathrm{zero}}\) of Experiment 1. The URDF puts the flange at \({}^{0}\mathbf{p}_{1} = (45.6, -64.62, 436.14)\) mm. So</p>
+<div class="nb-math">\[{}^{0}T_{1} = \begin{bmatrix} 0 &amp; 0 &amp; 1 &amp; 45.6 \\ 1 &amp; 0 &amp; 0 &amp; -64.62 \\ 0 &amp; 1 &amp; 0 &amp; 436.14 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</div>
+<p>The notebook calls this matrix <code>T_zero</code>.</p>
+<p><em>Used in the notebook:</em> The pose of the tool on our myCobot 280, and Task 1.</p>
+<h2 id="2-points-and-directions-new-lecture-5"><span class="nb-secnum">2</span> Points and directions (new, Lecture 5)</h2>
+<p>An HTM multiplies a column of four numbers. So we add a fourth number to each vector:</p>
+<ul>
+<li>A point has 1 as its fourth number. Then \({}^{0}\mathbf{q} = {}^{0}R_{1}\,{}^{1}\mathbf{q} + {}^{0}\mathbf{p}_{1}\): the HTM rotates the point and then adds the position.</li>
+<li>A direction, such as an axis or a force, has 0 as its fourth number. Then the HTM only rotates it, because a direction has no place.</li>
+</ul>
+<p>In both cases, \({}^{0}T_{1}\) changes the coordinates from frame \(\{1\}\) to frame \(\{0\}\).</p>
+<h4 id="worked-example-a-point-above-the-flange">Worked example: a point above the flange</h4>
+<p>A mark is 20 mm along \(\mathbf{o}\) from the flange, so \({}^{1}\mathbf{q} = (0, 20, 0)\). Then \({}^{0}T_{1}\,(0, 20, 0, 1) = (45.6, -64.62, 456.14, 1)\). The mark is 20 mm above the flange, because \(\mathbf{o} = \hat{k}_{0}\) in the zero pose. The direction \(\mathbf{n}\) is \((1, 0, 0)\) in frame \(\{1\}\). Then \({}^{0}T_{1}\,(1, 0, 0, 0) = (0, 1, 0, 0)\), so \(\mathbf{n} = \hat{\jmath}_{0}\), with no position added.</p>
+<p><em>Used in the notebook:</em> Task 2.</p>
+<h2 id="3-the-two-basic-moves-new-lectures-5-and-6"><span class="nb-secnum">3</span> The two basic moves (new, Lectures 5 and 6)</h2>
+<p>Every rigid move is a sequence of two basic moves:</p>
+<div class="nb-math">\[\mathrm{Trans}(d_x, d_y, d_z) = \begin{bmatrix} 1 &amp; 0 &amp; 0 &amp; d_x \\ 0 &amp; 1 &amp; 0 &amp; d_y \\ 0 &amp; 0 &amp; 1 &amp; d_z \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix},
+\qquad
+\mathrm{Rot}(z, \theta) = \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 1 \end{bmatrix}.\]</div>
+<p>A pure translation has \(R = I\). A pure rotation has \(\mathbf{p} = \mathbf{0}\). Its rotation block is one of the three matrices of Experiment 1, for \(x\), \(y\), or \(z\).</p>
+<p>A rotation about an axis through the origin also moves each point that is not on the axis. Two translations give the same result in each order. A rotation and a translation do not.</p>
+<h4 id="worked-example-the-order-of-two-moves">Worked example: the order of two moves</h4>
+<p>\(\mathrm{Rot}(x, 90^\circ)\) moves the point \((0, 0, 10)\) to \((0, -10, 0)\). Now compare two products of the same two moves:</p>
+<div class="nb-math">\[\mathrm{Rot}(z, 90^\circ)\,\mathrm{Trans}(0, 50, 0) \;\text{has}\; \mathbf{p} = (-50, 0, 0),
+\qquad
+\mathrm{Trans}(0, 50, 0)\,\mathrm{Rot}(z, 90^\circ) \;\text{has}\; \mathbf{p} = (0, 50, 0).\]</div>
+<p>In the first product, the rotation also swings the translation about \(\hat{k}_{0}\). The rotation blocks of the two products are the same.</p>
+<p><em>Used in the notebook:</em> Task 3 and Exercise 1.</p>
+<h2 id="4-the-final-pose-after-a-sequence-of-moves-new-lecture-7"><span class="nb-secnum">4</span> The final pose after a sequence of moves (new, Lecture 7)</h2>
+<p>A body starts with the pose \(T\) and makes a sequence of moves \(M_1, M_2, \ldots\). Each move is about the axes of the reference frame \(\{0\}\) or about the axes of the current frame of the body. This is the rule of Experiment 1, now with translations too:</p>
+<div class="nb-math">\[\text{reference frame:} \quad T' = M_k \cdots M_2\,M_1\,T,
+\qquad\qquad
+\text{current frame:} \quad T' = T\,M_1\,M_2 \cdots M_k.\]</div>
+<p>Each move about the reference frame goes on the left. Each move about the current frame goes on the right. A translation about the current frame moves the body along its own axes.</p>
+<h4 id="worked-example-three-moves-about-each-frame">Worked example: three moves about each frame</h4>
+<p>A block starts at the origin with the axes of frame \(\{0\}\). It moves 80 mm along \(y\), then rotates by \(-90^\circ\) about \(z\), and then moves 40 mm along \(x\):</p>
+<ul>
+<li>About the reference frame, the block goes to \((0, 80, 0)\). The rotation about \(\hat{k}_{0}\) swings it to \((80, 0, 0)\). The last move takes it to \((120, 0, 0)\).</li>
+<li>About the current frame, the block goes to \((0, 80, 0)\) and rotates in place. Its own \(x\)-axis then points along \(-\hat{\jmath}_{0}\). So the last move takes it to \((0, 40, 0)\).</li>
+</ul>
+<p>Both final poses have the rotation block \(\mathrm{Rot}(z, -90^\circ)\). Only the positions differ.</p>
+<p><em>Used in the notebook:</em> Task 4, Exercise 1, Task 7, and Optional A.</p>
+<h2 id="5-the-inverse-of-an-htm-new-lecture-9"><span class="nb-secnum">5</span> The inverse of an HTM (new, Lecture 9)</h2>
+<p>The inverse of \({}^{0}T_{1}\) is \({}^{1}T_{0}\). It changes the coordinates back, from frame \(\{0\}\) to frame \(\{1\}\):</p>
+<div class="nb-math">\[\left({}^{0}T_{1}\right)^{-1} = \begin{bmatrix} R^{T} &amp; -R^{T}\mathbf{p} \\ 0\;\,0\;\,0 &amp; 1 \end{bmatrix}.\]</div>
+<p>To get this result, solve \({}^{0}\mathbf{q} = R\,{}^{1}\mathbf{q} + \mathbf{p}\) for \({}^{1}\mathbf{q}\): \({}^{1}\mathbf{q} = R^{T}\,{}^{0}\mathbf{q} - R^{T}\mathbf{p}\). The new position is \(-R^{T}\mathbf{p}\), not \(-\mathbf{p}\), because we need the origin of frame \(\{0\}\) in the coordinates of frame \(\{1\}\). The inverse of an HTM is not its transpose. The transpose does not have \((0, 0, 0, 1)\) as its last row.</p>
+<p>One HTM \(T\) can do two jobs. If \(T\) moves a point, the new point is \(T\mathbf{q}\). If \(T\) is the pose of a frame \(\{F\}\) and the point stays still, the point in frame \(\{F\}\) is \(T^{-1}\mathbf{q}\).</p>
+<h4 id="worked-example-a-move-and-its-inverse">Worked example: a move and its inverse</h4>
+<p>Let \(T\) have \(R = \mathrm{Rot}(z, -90^\circ)\) and \(\mathbf{p} = (0, 50, 0)\). Then \(R^{T} = \mathrm{Rot}(z, 90^\circ)\) and \(-R^{T}\mathbf{p} = (50, 0, 0)\). So \(T^{-1}\) has the rotation block \(\mathrm{Rot}(z, 90^\circ)\) and the position \((50, 0, 0)\). Take the point \(\mathbf{q} = (50, 50, 0)\). As a move, \(T\) takes it to \((50, 0, 0)\). If \(T\) is the pose of frame \(\{F\}\), the still point is at \(T^{-1}\mathbf{q} = (0, 50, 0)\) in frame \(\{F\}\).</p>
+<p><em>Used in the notebook:</em> Task 5, Exercise 2, and Task 6.</p>
+<h2 id="6-a-chain-of-frames-new-lecture-8"><span class="nb-secnum">6</span> A chain of frames (new, Lecture 8)</h2>
+<p>A chain of HTMs gives one frame relative to another. Read the chain from left to right. The inner names of each pair are the same, and they cancel:</p>
+<div class="nb-math">\[{}^{1}T_{2} = {}^{1}T_{0}\;{}^{0}T_{C}\;{}^{C}T_{2} = \left({}^{0}T_{1}\right)^{-1}\,{}^{0}T_{C}\,{}^{C}T_{2}.\]</div>
+<p>If you know \({}^{b}T_{a}\) but the chain needs \({}^{a}T_{b}\), use the inverse of Section 5.</p>
+<h4 id="worked-example-a-camera-that-looks-down">Worked example: a camera that looks down</h4>
+<p>A camera is 500 mm above the point \((200, 0, 0)\) and looks straight down. So its axes are \(\hat{\imath}_{C} = \hat{\imath}_{0}\), \(\hat{\jmath}_{C} = -\hat{\jmath}_{0}\), and \(\hat{k}_{C} = -\hat{k}_{0}\), and \({}^{0}T_{C}\) has the rotation block \(\mathrm{diag}(1, -1, -1)\) and the position \((200, 0, 500)\). The camera sees a block at \((50, -20, 500)\), with the same rotation block \(\mathrm{diag}(1, -1, -1)\). The product \({}^{0}T_{2} = {}^{0}T_{C}\,{}^{C}T_{2}\) has the rotation block \(I\) and the position \((250, 20, 0)\). So the block lies on the table with the axes of frame \(\{0\}\).</p>
+<p><em>Used in the notebook:</em> Task 6.</p>
+<h2 id="7-grasp-and-pre-grasp-poses-new"><span class="nb-secnum">7</span> Grasp and pre-grasp poses (new)</h2>
+<p>To pick a block, the tool frame goes to two poses. Both come from the pose \({}^{0}T_{2}\) of the block:</p>
+<ul>
+<li>The grasp pose: \({}^{0}T_{G} = {}^{0}T_{2}\;{}^{2}T_{G}\). Here \({}^{2}T_{G}\) has the rotation block \(G_0 = \mathrm{diag}(-1, 1, -1)\) and the position \((0, 0, h)\), where \(h\) is the height of the block. So \(\mathbf{a}\) points down at the center of the top face, and the fingers close along \(\hat{\jmath}_{2}\).</li>
+<li>The pre-grasp pose: \({}^{0}T_{P} = {}^{0}T_{G}\,\mathrm{Trans}(0, 0, -d)\). It is \(d\) mm back along \(\mathbf{a}\) of the grasp pose. The tool goes there first and then moves straight down.</li>
+</ul>
+<h4 id="worked-example-a-block-rotated-by">Worked example: a block rotated by \(90^\circ\)</h4>
+<p>A block of height 30 mm is at \((100, 100, 0)\), rotated by \(90^\circ\) about \(\hat{k}_{0}\). The grasp pose has the rotation block \(\mathrm{Rot}(z, 90^\circ)\,G_0 = \left[\begin{smallmatrix} 0 &amp; -1 &amp; 0 \\ -1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{smallmatrix}\right]\) and the position \((100, 100, 30)\). Its \(\mathbf{a}\) is \((0, 0, -1)\), down, and its \(\mathbf{o}\) is \((-1, 0, 0)\), along \(\hat{\jmath}_{2}\). With \(d = 20\) mm, the pre-grasp pose is at \((100, 100, 50)\).</p>
+<p><em>Used in the notebook:</em> Task 7.</p>
+<h2 id="8-j1-and-j6-on-our-arm-new-lecture-7"><span class="nb-secnum">8</span> J1 and J6 on our arm (new, Lecture 7)</h2>
+<p>The J1 axis is \(\hat{k}_{0}\), through the origin of frame \(\{0\}\). So J1 is a rotation about the reference frame, and it premultiplies: \(T' = \mathrm{Rot}(z, \theta)\,T\). It moves the flange on a circle about the J1 axis, at the same height. The J6 axis is \(\mathbf{a} = \hat{k}_{1}\), through the origin of frame \(\{1\}\). So J6 is a rotation about the current frame, and it postmultiplies: \(T' = T\,\mathrm{Rot}(z, \theta)\). It turns the flange in place, and the position does not change.</p>
+<h4 id="worked-example-j1-and-j6-at">Worked example: J1 and J6 at \(90^\circ\)</h4>
+<p>Start from the zero pose of Section 1. After J1 turns by \(90^\circ\), the flange is at \(\mathrm{Rot}(z, 90^\circ)\,(45.6, -64.62, 436.14) = (64.62, 45.6, 436.14)\). Its distance from the J1 axis stays \(\sqrt{45.6^{2} + 64.62^{2}} = 79.09\) mm. After J6 turns by \(90^\circ\), the position stays \((45.6, -64.62, 436.14)\). The new rotation block is \(R_{\mathrm{zero}}\,\mathrm{Rot}(z, 90^\circ) = \left[\begin{smallmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; -1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{smallmatrix}\right]\), so \(\mathbf{a}\) is still \(\hat{\imath}_{0}\).</p>
+<p>The arm reports the pose of the flange with <code>get_coords()</code>. Its first three numbers are most likely the position in mm. The notebook predicts the new positions from your reading of the zero pose. Our arm repeats a position to within about 0.5 mm, so a good prediction differs from the reading by a few mm or less.</p>
+<p><em>Used in the notebook:</em> Robot demo, and Task 8.</p>
+<h2 id="9-rounding-errors-optional"><span class="nb-secnum">9</span> Rounding errors (optional)</h2>
+<p>Each product of matrices has a small rounding error. After many products, the rotation block is no longer an exact rotation matrix, and \(R^{T}R\) differs from \(I\). The singular value decomposition \(R = U S V^{T}\) gives the nearest rotation matrix, \(U V^{T}\). If \(\det(U V^{T}) = -1\), change the sign of the last row of \(V^{T}\) first. Then the result has \(\det = +1\) and is not a reflection.</p>
+<p><em>Used in the notebook:</em> Optional B.</p>
+<h2 id="common-errors">Common errors</h2>
+<p>If a test in the notebook fails, look for these four errors:</p>
+<ol class="nb-list">
+<li data-label="1.">The position in the wrong place. The position goes in the last column, <code>T[:3, 3]</code>, not in the last row.</li>
+<li data-label="2.">The fourth number. A point has 1 and a direction has 0. A direction with 1 gets the position added, and it is no longer a unit vector.</li>
+<li data-label="3.">The inverse. Use \(R^{T}\) and \(-R^{T}\mathbf{p}\). The matrices with \(-\mathbf{p}\) alone, or the transpose of the whole HTM, are wrong.</li>
+<li data-label="4.">The side of a product. A move about an axis of frame \(\{0\}\) goes on the left. A move about an axis of the current frame goes on the right.</li>
+</ol>
+{% endraw %}

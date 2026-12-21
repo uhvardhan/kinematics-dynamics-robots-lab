@@ -54,8 +54,10 @@
 
 - week: 3
   dates: ["Dec 21, 2026", "Dec 23, 2026"]
-  experiment: ""
-  files: []
+  experiment: "Experiment 2: Homogeneous Transformations"
+  files:
+    - name: "Theory"
+      url: "/theory/exp02/"
   resources: []
 
 - week: 4
