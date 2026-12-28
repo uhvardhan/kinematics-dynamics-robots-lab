@@ -64,8 +64,12 @@
 
 - week: 4
   dates: ["Dec 28, 2026", "Dec 30, 2026"]
-  experiment: ""
-  files: []
+  experiment: "Experiment 3: D-H Parameters"
+  files:
+    - name: "Theory"
+      url: "/theory/exp03/"
+    - name: "Experiment 3"
+      url: "https://colab.research.google.com/drive/1HSxOJk2_KlEGMvcM1r98EPjl99SRDRVc"
   resources: []
 
 - week: 5

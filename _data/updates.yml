@@ -1,5 +1,10 @@
 # Newest first. `date` is free text — it is printed exactly as written.
 
+- date: "December 28"
+  body: >-
+    Experiment 3 (a Google Colab notebook) and its theory notes are on the
+    [Schedule](/schedule/) page, under Week 4.
+
 - date: "December 21"
   body: >-
     Experiment 2 (a Google Colab notebook) and its theory notes are on the

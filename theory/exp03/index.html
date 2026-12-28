@@ -1,0 +1,141 @@
+---
+layout: notes
+title: "Theory for Experiment 3: D-H Parameters"
+date_text: "Batch A: Monday, December 28, 2026 · Batch B: Wednesday, December 30, 2026"
+permalink: /theory/exp03/
+mathjax: true
+---
+{% raw %}
+<nav class="nb-toc" aria-label="Contents"><p class="nb-toc__title">Contents</p><ul><li><a href="#how-to-use-this-handout">How to use this handout</a></li><li><a href="#1-links-joints-and-frames-new-lecture-13">1 Links, joints, and frames (new, Lecture 13)</a></li><li><a href="#2-two-axes-in-space-new-lecture-13">2 Two axes in space (new, Lecture 13)</a></li><li><a href="#3-the-two-d-h-rules-new-lecture-13">3 The two D-H rules (new, Lecture 13)</a></li><li><a href="#4-the-four-d-h-parameters-new-lecture-13">4 The four D-H parameters (new, Lecture 13)</a></li><li><a href="#5-four-moves-from-one-frame-to-the-next-new-lectures-13-and-15">5 Four moves from one frame to the next (new, Lectures 13 and 15)</a></li><li><a href="#6-seven-steps-to-place-the-frames-new-lecture-14">6 Seven steps to place the frames (new, Lecture 14)</a></li><li><a href="#7-the-d-h-table-and-the-zero-offsets-new-lectures-13-and-14">7 The D-H table and the zero offsets (new, Lectures 13 and 14)</a></li><li><a href="#8-from-the-table-back-to-the-flange-new-lecture-15">8 From the table back to the flange (new, Lecture 15)</a></li><li><a href="#9-what-a-ruler-can-settle-new">9 What a ruler can settle (new)</a></li><li><a href="#10-the-modified-convention-optional">10 The modified convention (optional)</a></li><li><a href="#11-axes-that-are-almost-parallel-optional">11 Axes that are almost parallel (optional)</a></li><li><a href="#common-errors">Common errors</a></li></ul></nav>
+<h2 id="how-to-use-this-handout">How to use this handout</h2>
+<p>This handout gives the theory for each part of the Experiment 3 notebook, in the order of the notebook. Each section gives an idea, its formula, and one worked example. The last line of each section names the parts of the notebook that use the idea. The worked examples use their own numbers, not the numbers of our arm. So you still find the D-H table of our myCobot 280 yourself.</p>
+<p>All the sections are new for the theory course, 25PC1RA204. The theory course teaches them in Lectures 13 to 15, after this experiment. The HTM, the two basic moves, and the rule for the current frame come from Experiment 2. All lengths are in mm, and all angles are in degrees.</p>
+<h2 id="1-links-joints-and-frames-new-lecture-13"><span class="nb-secnum">1</span> Links, joints, and frames (new, Lecture 13)</h2>
+<div class="nb-row"><div class="nb-col" style="flex: 0.50 1 0"><p>A robot arm is a chain of links and joints. Link 0 is the base, and it does not move. Joint \(i\) joins link \(i - 1\) to link \(i\). Our myCobot 280 has six joints, J1 to J6, and seven links, 0 to 6.</p>
+<p>In 1955, Denavit and Hartenberg gave a method to describe such a chain. It puts one frame on each link, and four numbers then describe each joint and its link. We call this the D-H convention.</p>
+<p>Frame \(\{i\}\) moves with link \(i\). The classic convention puts the axis \(z_{i-1}\) on the axis of joint \(i\). So \(z_0\) lies on J1, and \(z_5\) lies on J6. Each frame is at the far, or distal, end of its link. So the syllabus calls this the distal convention.</p>
+<p>The right-hand rule gives the positive direction of a joint. Curl the fingers of your right hand in the direction of a positive turn. Your thumb then points along \(z_{i-1}\).</p>
+<p>Frame \(\{0\}\) is the base frame of Experiment 2. The tool frame had the name \(\{1\}\) there. Now each link has a frame, so the tool frame is \(\{6\}\).</p></div><div class="nb-col" style="flex: 0.46 1 0"><figure class="nb-float"><img class="nb-fig" src="img-1.png" alt="Our myCobot 280 in the zero pose: (a) the axes of the six joints, and (b) the lengths that you measure." width="431" height="451"><figcaption class="nb-cap"><span class="nb-cap__num">Figure 1.</span> Our myCobot 280 in the zero pose: (a) the axes of the six joints, and (b) the lengths that you measure.</figcaption></figure></div></div>
+<h4 id="worked-example-the-direction-of-a-joint-axis">Worked example: the direction of a joint axis</h4>
+<p>You look at the arm from above. A joint with a vertical axis turns counterclockwise for a positive angle. Your thumb points up, so \(z_{i-1}\) points along \(+\hat{k}_{0}\). If the joint turns clockwise for a positive angle, \(z_{i-1}\) points along \(-\hat{k}_{0}\).</p>
+<p><em>Used in the notebook:</em> At the arm, Part 1.</p>
+<h2 id="2-two-axes-in-space-new-lecture-13"><span class="nb-secnum">2</span> Two axes in space (new, Lecture 13)</h2>
+<div class="nb-row"><div class="nb-col" style="flex: 0.45 1 0"><p>A joint axis is a line in space. A point on the line and a unit vector along the line describe it. Any point of the line works. Figure 2 compares two lines:</p>
+<ul>
+<li>Line 1 has the point \(\mathbf{p}_1\) and the unit vector \(\mathbf{u}_1\) (blue).</li>
+<li>Line 2 has the point \(\mathbf{p}_2\) and the unit vector \(\mathbf{u}_2\) (purple).</li>
+</ul>
+<p>Here, 1 and 2 are the numbers of the lines, not of the joints.</p>
+<p>Two lines are parallel, they lie on one line, they meet at a point, or they are skew. Skew lines are not parallel, and they do not meet.</p>
+<p>Two more vectors compare the lines. The vector \(\mathbf{w} = \mathbf{p}_2 - \mathbf{p}_1\) goes from the point on line 1 to the point on line 2. The vector \(\mathbf{n} = \mathbf{u}_1 \times \mathbf{u}_2\) is perpendicular to both lines. The distance is the shortest distance between the lines, not the length of \(\mathbf{w}\). The vector \(\mathbf{n}\) shows which formula gives the distance.</p></div><div class="nb-col" style="flex: 0.52 1 0"><figure class="nb-float"><img class="nb-fig" src="img-2.png" alt="Two pairs of joint axes of our myCobot 280 in the zero pose. The lengths of the unit vectors are not to scale." width="482" height="473"><figcaption class="nb-cap"><span class="nb-cap__num">Figure 2.</span> Two pairs of joint axes of our myCobot 280 in the zero pose. The lengths of the unit vectors are not to scale.</figcaption></figure></div></div>
+<ul>
+<li>If the lines have the same or the opposite direction, \(\mathbf{n} = \mathbf{0}\). Their distance is the length of \(\mathbf{w} - (\mathbf{w}\cdot\mathbf{u}_1)\,\mathbf{u}_1\), the part of \(\mathbf{w}\) perpendicular to the lines. For the distance 0, they are one line. Otherwise, they are parallel.</li>
+<li>For all other lines, the distance is \(|\mathbf{w}\cdot\mathbf{n}|\,/\,|\mathbf{n}|\). For the distance 0, the lines meet. Otherwise, they are skew.</li>
+</ul>
+<p>A common normal is a line that meets both axes at a right angle. Skew axes have exactly one common normal, and parallel axes have many.</p>
+<h4 id="worked-example-two-pairs-of-axes">Worked example: two pairs of axes</h4>
+<p>The first axis runs through \((0, 0, 0)\) along \((0, 0, 1)\). Compare it with two other axes:</p>
+<ul>
+<li>An axis through \((80, 60, 40)\) along \((0, 0, 1)\). Here \(\mathbf{n} = \mathbf{0}\) and \(\mathbf{w}\cdot\mathbf{u}_1 = 40\). The perpendicular part of \(\mathbf{w}\) is \((80, 60, 0)\), with the length 100. So the axes are parallel, 100 mm apart.</li>
+<li>An axis through \((50, 20, 30)\) along \((0, 1, 0)\). Here \(\mathbf{n} = (-1, 0, 0)\) and \(\mathbf{w}\cdot\mathbf{n} = -50\). So the axes are skew, 50 mm apart.</li>
+</ul>
+<p><em>Used in the notebook:</em> Task 1.</p>
+<h2 id="3-the-two-d-h-rules-new-lecture-13"><span class="nb-secnum">3</span> The two D-H rules (new, Lecture 13)</h2>
+<p>Two unit vectors are enough to build a frame: \(\hat{\imath}_{i}\) along \(x_i\), and \(\hat{k}_{i}\) along \(z_i\). The right-hand rule gives the third: \(\hat{\jmath}_{i} = \hat{k}_{i} \times \hat{\imath}_{i}\). The three vectors are the columns of the rotation block of the HTM. The classic convention has two rules for frame \(\{i\}\):</p>
+<ol class="nb-list">
+<li data-label="1.">The axis \(x_i\) is perpendicular to the axis \(z_{i-1}\), so \(\hat{\imath}_{i}\cdot\hat{k}_{i-1} = 0\).</li>
+<li data-label="2.">The line of \(x_i\) meets the axis \(z_{i-1}\).</li>
+</ol>
+<p>The pose of a frame needs six numbers in general: three for the position and three for the orientation. Each rule removes one of them. So four numbers are enough for a D-H frame.</p>
+<h4 id="worked-example-a-frame-that-obeys-the-rules-and-one-that-does-not">Worked example: a frame that obeys the rules, and one that does not</h4>
+<p>Frame \(\{1\}\) has the origin \((50, 0, 30)\), \(\hat{\imath}_{1} = (1, 0, 0)\), and \(\hat{k}_{1} = (0, 1, 0)\). So \(\hat{\jmath}_{1} = \hat{k}_{1} \times \hat{\imath}_{1} = (0, 0, -1)\). Rule 1 holds, because \(\hat{\imath}_{1}\cdot\hat{k}_{0} = 0\). Rule 2 holds, because the line of \(x_1\) meets \(z_0\) at \((0, 0, 30)\). Now move the origin 20 mm along \(z_1\), to \((50, 20, 30)\). The line of \(x_1\) then misses \(z_0\) by 20 mm, so rule 2 fails.</p>
+<p><em>Used in the notebook:</em> Task 2.</p>
+<h2 id="4-the-four-d-h-parameters-new-lecture-13"><span class="nb-secnum">4</span> The four D-H parameters (new, Lecture 13)</h2>
+<div class="nb-row"><div class="nb-col" style="flex: 0.50 1 0"><p>Four parameters describe frame \(\{i\}\) relative to the frame \(\{i-1\}\) before it:</p>
+<ol class="nb-list">
+<li data-label="1.">Joint angle \(\theta_i\): the rotation about \(z_{i-1}\) that turns \(x_{i-1}\) to the direction of \(x_i\).</li>
+<li data-label="2.">Joint offset \(d_i\): the distance along \(z_{i-1}\) from \(O_{i-1}\) to the line of \(x_i\).</li>
+<li data-label="3.">Link length \(a_i\): the distance along \(x_i\) from the axis \(z_{i-1}\) to \(O_i\).</li>
+<li data-label="4.">Link twist \(\alpha_i\): the rotation about \(x_i\) that turns \(z_{i-1}\) to the direction of \(z_i\).</li>
+</ol>
+<p>The link length is a distance between two joint axes. It is not the length of the metal part.</p>
+<p>Let \(\mathbf{w}\) be the vector from \(O_{i-1}\) to \(O_i\). If both rules hold, two dot products give the lengths:</p>
+<div class="nb-math">\[d_i = \mathbf{w}\cdot\hat{k}_{i-1}, \qquad a_i = \mathbf{w}\cdot\hat{\imath}_{i}.\]</div></div><div class="nb-col" style="flex: 0.46 1 0"><figure class="nb-float"><img class="nb-fig" src="fig-1.png" alt="Drawing 1" width="396"><figcaption class="nb-cap"><span class="nb-cap__num">Figure 3.</span> The four D-H parameters, and the vector \(\mathbf{w}\) from \(O_{i-1}\) to \(O_i\). The line \(a_i\) is the common normal of the two joint axes, and \(x_i\) lies on it. The dashed lines are copies of \(x_{i-1}\) and \(z_{i-1}\).</figcaption></figure></div></div>
+<p>An angle also has a sign, and the right-hand rule gives it. Point the thumb of your right hand along the axis of the turn. Your fingers then curl in the positive direction.</p>
+<div class="nb-row"><div class="nb-col" style="flex: 0.64 1 0"><p>In Figure 4, the turn starts at the unit vector \(\mathbf{u}\) and ends at the unit vector \(\mathbf{v}\). The unit vector \(\mathbf{k}\) is the axis of the turn. It is perpendicular to \(\mathbf{u}\) and \(\mathbf{v}\).</p>
+<p>The dot product gives the cosine of the angle. The cross product gives its sine, with the sign:</p>
+<div class="nb-math">\[\text{angle} = \mathrm{atan2}\bigl((\mathbf{u}\times\mathbf{v})\cdot\mathbf{k},\; \mathbf{u}\cdot\mathbf{v}\bigr).\]</div>
+<p>For \(\theta_i\), use \(\mathbf{u} = \hat{\imath}_{i-1}\), \(\mathbf{v} = \hat{\imath}_{i}\), and \(\mathbf{k} = \hat{k}_{i-1}\). For \(\alpha_i\), use \(\mathbf{u} = \hat{k}_{i-1}\), \(\mathbf{v} = \hat{k}_{i}\), and \(\mathbf{k} = \hat{\imath}_{i}\).</p></div><div class="nb-col" style="flex: 0.32 1 0"><figure class="nb-float"><img class="nb-fig" src="fig-2.png" alt="Drawing 2" width="239"><figcaption class="nb-cap"><span class="nb-cap__num">Figure 4.</span> The angle about \(\mathbf{k}\) that turns \(\mathbf{u}\) to the direction of \(\mathbf{v}\).</figcaption></figure></div></div>
+<h4 id="worked-example-the-parameters-of-one-frame">Worked example: the parameters of one frame</h4>
+<p>Take the correct frame \(\{1\}\) of Section 3, with the origin \((50, 0, 30)\). Then \(\mathbf{w} = (50, 0, 30)\), so \(d_1 = 30\) and \(a_1 = 50\). The axes \(x_0\) and \(x_1\) have the same direction, so \(\theta_1 = 0\). For the twist, \(\hat{k}_{0}\times\hat{k}_{1} = (-1, 0, 0)\). Its dot product with \(\hat{\imath}_{1}\) is \(-1\), and \(\hat{k}_{0}\cdot\hat{k}_{1} = 0\). So \(\alpha_1 = \mathrm{atan2}(-1, 0) = -90^\circ\). The function \(\arccos\) gives \(90^\circ\) here, without the sign.</p>
+<p><em>Used in the notebook:</em> Task 3.</p>
+<h2 id="5-four-moves-from-one-frame-to-the-next-new-lectures-13-and-15"><span class="nb-secnum">5</span> Four moves from one frame to the next (new, Lectures 13 and 15)</h2>
+<p>The four parameters are also four moves about the current frame. As in Experiment 2, each new move goes on the right:</p>
+<div class="nb-math">\[{}^{0}T_{i} = {}^{0}T_{i-1}\;\mathrm{Rot}(z, \theta_i)\;\mathrm{Trans}(0, 0, d_i)\;\mathrm{Trans}(a_i, 0, 0)\;\mathrm{Rot}(x, \alpha_i).\]</div>
+<p>The first two moves use the axis \(z_{i-1}\), and the last two use the axis \(x_i\).</p>
+<h4 id="worked-example-one-row-of-a-table">Worked example: one row of a table</h4>
+<p>Take the row \(\theta = 90^\circ\), \(d = 30\), \(a = 50\), and \(\alpha = 0\), and start with frame \(\{0\}\). The first move turns the \(x\)-axis to the direction of \(\hat{\jmath}_{0}\). The second move lifts the frame by 30 mm. The third move takes it 50 mm along its new \(x\)-axis, to \((0, 50, 30)\). The last move changes nothing.</p>
+<p><em>Used in the notebook:</em> Task 4.</p>
+<h2 id="6-seven-steps-to-place-the-frames-new-lecture-14"><span class="nb-secnum">6</span> Seven steps to place the frames (new, Lecture 14)</h2>
+<p>The classic procedure places the frames from the base to the hand:</p>
+<ol class="nb-list">
+<li data-label="1.">Joint axes. Put \(z_{i-1}\) on the axis of joint \(i\), in the positive direction of the joint.</li>
+<li data-label="2.">Base frame. Put \(O_0\) at any point of \(z_0\), and choose \(x_0\) perpendicular to \(z_0\).</li>
+<li data-label="3.">Origins. Put \(O_i\) on \(z_i\), as Table 1 shows.</li>
+<li data-label="4.">The axes \(x_i\). Use Table 1.</li>
+<li data-label="5.">The axes \(y_i\). Complete each frame with \(\hat{\jmath}_{i} = \hat{k}_{i}\times\hat{\imath}_{i}\).</li>
+<li data-label="6.">Hand frame. Put the last origin at the tool point. The last frame obeys the two rules too.</li>
+<li data-label="7.">Table. Read \(\theta_i\), \(d_i\), \(a_i\), and \(\alpha_i\) for each joint.</li>
+</ol>
+<figure class="nb-float nb-float--table"><figcaption class="nb-cap"><span class="nb-cap__num">Table 1.</span> Steps 3 and 4 for each case of two neighboring axes.</figcaption><div class="table-scroll"><table class="nb-tab"><thead><tr><th>Axes \(z_{i-1}\) and \(z_i\)</th><th>Origin \(O_i\)</th><th>Axis \(x_i\)</th><th>Result</th></tr></thead><tbody><tr><td>Skew</td><td>Where the common normal meets \(z_i\).</td><td>On the common normal, from \(z_{i-1}\) toward \(z_i\).</td><td>\(a_i\) is the distance</td></tr><tr><td>Parallel</td><td>Any point of \(z_i\). Choose the point that gives \(d_i = 0\).</td><td>On the common normal through \(O_i\), from \(z_{i-1}\) toward \(z_i\).</td><td>\(\alpha_i = 0^\circ\) or \(180^\circ\)</td></tr><tr><td>Meet at a point</td><td>The point where they meet.</td><td>Along \(\hat{k}_{i-1}\times\hat{k}_{i}\), or the opposite direction.</td><td>\(a_i = 0\)</td></tr></tbody></table></div></figure>
+<h4 id="worked-example-parallel-axes-and-axes-that-meet">Worked example: parallel axes, and axes that meet</h4>
+<p>In both cases, \(z_0\) runs through \((0, 0, 0)\) along \((0, 0, 1)\), and \(x_0\) is \((1, 0, 0)\):</p>
+<ul>
+<li>The axis \(z_1\) runs through \((80, 60, 40)\) along \((0, 0, 1)\). The choice \(d_1 = 0\) puts \(O_1\) at \((80, 60, 0)\). The axis \(x_1\) points from \(z_0\) toward \(z_1\), along \((0.8, 0.6, 0)\). So \(\theta_1 = \mathrm{atan2}(60, 80) = 36.87^\circ\), \(a_1 = 100\), and \(\alpha_1 = 0\).</li>
+<li>The axis \(z_1\) runs through \((0, 0, 100)\) along \((0, 1, 0)\). The axes meet, so \(O_1\) is \((0, 0, 100)\), \(d_1 = 100\), and \(a_1 = 0\). The product \(\hat{k}_{0}\times\hat{k}_{1}\) is \((-1, 0, 0)\). With \(x_1\) along it, \(\theta_1 = 180^\circ\) and \(\alpha_1 = 90^\circ\). With \(x_1\) along \((1, 0, 0)\), \(\theta_1 = 0\) and \(\alpha_1 = -90^\circ\). Both rows are correct.</li>
+</ul>
+<p>So two correct tables of one arm can differ. Write each free choice next to your table.</p>
+<p><em>Used in the notebook:</em> Tasks 5 and 6, and Exercise 1.</p>
+<h2 id="7-the-d-h-table-and-the-zero-offsets-new-lectures-13-and-14"><span class="nb-secnum">7</span> The D-H table and the zero offsets (new, Lectures 13 and 14)</h2>
+<p>A D-H table has one row for each joint. A revolute joint changes only its own angle \(\theta_i\). The other three numbers of the row are constants. So the table of our arm has six variables and 18 constants.</p>
+<p>The arm reports a joint angle \(q_i\), which is 0 in the zero pose of the arm. The D-H angle \(\theta_i\) starts at \(x_{i-1}\), so it can have another value in the zero pose. This value is the zero offset \(\delta_i\), a constant:</p>
+<div class="nb-math">\[\theta_i = q_i + \delta_i.\]</div>
+<p>The home pose is the pose with every \(\theta_i = 0\). It can differ from the zero pose, where every \(q_i = 0\).</p>
+<h4 id="worked-example-one-zero-offset">Worked example: one zero offset</h4>
+<p>In the zero pose, the angle about \(z_{i-1}\) from \(x_{i-1}\) to \(x_i\) is \(-90^\circ\). So \(\delta_i = -90^\circ\), and the table has the entry \(\theta_i = q_i - 90^\circ\). If the arm reports \(q_i = 30^\circ\), then \(\theta_i = -60^\circ\). The joint is at \(\theta_i = 0\) for \(q_i = 90^\circ\).</p>
+<p><em>Used in the notebook:</em> Task 7, and the questions of Task 8.</p>
+<h2 id="8-from-the-table-back-to-the-flange-new-lecture-15"><span class="nb-secnum">8</span> From the table back to the flange (new, Lecture 15)</h2>
+<p>The table holds all that a program needs to find the flange. Start with \({}^{0}T_{0} = I\). Then use the four moves of Section 5 once for each row. After row 6, the result is \({}^{0}T_{6}\), the pose of the flange. In Experiment 4, one matrix for each row does the same work.</p>
+<h4 id="worked-example-a-table-with-two-rows">Worked example: a table with two rows</h4>
+<p>The rows are \((30^\circ, 0, 100, 0)\) and \((60^\circ, 0, 80, 0)\), in the order \(\theta\), \(d\), \(a\), \(\alpha\). After row 1, the frame is at \((86.6, 50, 0)\), with its \(x\)-axis \(30^\circ\) from \(x_0\). Row 2 turns it by \(60^\circ\) more, so its \(x\)-axis points along \(\hat{\jmath}_{0}\). The move of 80 mm then takes it to \((86.6, 130, 0)\).</p>
+<p><em>Used in the notebook:</em> Task 8.</p>
+<h2 id="9-what-a-ruler-can-settle-new"><span class="nb-secnum">9</span> What a ruler can settle (new)</h2>
+<p>Each ruler reading has an error. A reading with the error \(e\) fits every value within \(e\) of it. If two documents differ by less than \(2e\), one reading can fit both. So a ruler settles only larger differences. Before you compare two lengths, make sure that they start and end at the same points.</p>
+<h4 id="worked-example-three-documents-and-one-reading">Worked example: three documents and one reading</h4>
+<p>Three documents give a length as 198, 202, and 185 mm. Your reading is 200 mm, and it can be wrong by 3 mm. The reading fits the first two documents, so the ruler cannot settle which one is right. It does not fit the third one, because 200 and 185 differ by 15 mm.</p>
+<p><em>Used in the notebook:</em> At the arm, Part 2, and Exercise 2.</p>
+<h2 id="10-the-modified-convention-optional"><span class="nb-secnum">10</span> The modified convention (optional)</h2>
+<p>Some books and programs use the modified convention of Craig. It puts \(z_i\) on joint \(i\), at the near, or proximal, end of link \(i\). Its four moves have another order:</p>
+<div class="nb-math">\[{}^{0}T_{i} = {}^{0}T_{i-1}\;\mathrm{Rot}(x, \alpha_{i-1})\;\mathrm{Trans}(a_{i-1}, 0, 0)\;\mathrm{Rot}(z, \theta_i)\;\mathrm{Trans}(0, 0, d_i).\]</div>
+<p>So row \(i\) of a modified table holds \(a_{i-1}\) and \(\alpha_{i-1}\). Before you use a table from a book or a website, find out which convention it uses.</p>
+<h4 id="worked-example-one-row-two-conventions">Worked example: one row, two conventions</h4>
+<p>Take the row of Section 5 again: \(\theta = 90^\circ\), \(d = 30\), \(a = 50\), and \(\alpha = 0\). The classic moves put the next frame at \((0, 50, 30)\). The modified moves put it at \((50, 0, 30)\).</p>
+<p><em>Used in the notebook:</em> Optional A.</p>
+<h2 id="11-axes-that-are-almost-parallel-optional"><span class="nb-secnum">11</span> Axes that are almost parallel (optional)</h2>
+<p>The common normal of two axes meets each axis at one point, its foot. The feet are \(\mathbf{p}_1 + s\,\mathbf{u}_1\) and \(\mathbf{p}_2 + t\,\mathbf{u}_2\). Here, \(s\) tells how far to go from \(\mathbf{p}_1\) along \(\mathbf{u}_1\), and \(t\) tells how far to go from \(\mathbf{p}_2\) along \(\mathbf{u}_2\). The vector from the first foot to the second is \(h\,\mathbf{n}\) for some number \(h\), with \(\mathbf{n} = \mathbf{u}_1\times\mathbf{u}_2\). This gives three equations for \(s\), \(t\), and \(h\):</p>
+<div class="nb-math">\[s\,\mathbf{u}_1 - t\,\mathbf{u}_2 + h\,\mathbf{n} = \mathbf{p}_2 - \mathbf{p}_1.\]</div>
+<p>For axes that are almost parallel, \(\mathbf{n}\) is almost \(\mathbf{0}\), and \(s\) and \(t\) can be very large. Then the feet are far from the arm.</p>
+<h4 id="worked-example-the-feet-of-a-common-normal">Worked example: the feet of a common normal</h4>
+<p>Take the skew axes of Section 2. The solution is \(s = 30\), \(t = -20\), and \(h = -50\). So the feet are \((0, 0, 30)\) and \((50, 0, 30)\). The second foot is the origin of the frame in Section 3.</p>
+<p>Now take two vertical axes that are 100 mm apart, and tilt one axis toward the other by \(1^\circ\). They meet at a distance of \(100 / \tan 1^\circ = 5729\) mm along the axis.</p>
+<p><em>Used in the notebook:</em> Optional B.</p>
+<h2 id="common-errors">Common errors</h2>
+<p>If a test in the notebook fails, look for these five errors:</p>
+<ol class="nb-list">
+<li data-label="1.">The order of a cross product. Use \(\hat{\jmath}_{i} = \hat{k}_{i}\times\hat{\imath}_{i}\). The product \(\hat{\imath}_{i}\times\hat{k}_{i}\) gives a left-handed frame.</li>
+<li data-label="2.">The sign of an angle. The function \(\arccos\) gives only the size. Use \(\mathrm{atan2}\) with the cross product.</li>
+<li data-label="3.">The axis of the twist. The angle \(\alpha_i\) is about the new axis \(x_i\), not about \(x_{i-1}\).</li>
+<li data-label="4.">The origin. The point of a joint in a model file is not always the right origin. Use Table 1 to find \(O_i\).</li>
+<li data-label="5.">The zero offset. The arm reports \(q_i\), not \(\theta_i\). Add \(\delta_i\) before you use the table.</li>
+</ol>
+{% endraw %}
